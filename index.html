@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="A simple and organised task manager to plan your day, track progress and stay productive."
+  />
+
+  <title>Taskora | Personal Task Manager</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Main header -->
+    <header class="app-header">
+      <a href="#" class="logo" aria-label="Taskora home">
+        <span class="logo-icon">✓</span>
+        <span>Taskora</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="header-date" id="current-date"></span>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch colour theme"
+          title="Switch theme"
+        >
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- Welcome section -->
+      <section class="welcome-section">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>My Tasks</h1>
+          <p class="welcome-text">
+            Organise your day, focus on what matters and get things done.
+          </p>
+        </div>
+
+        <button type="button" id="open-task-form-btn" class="primary-btn">
+          <span aria-hidden="true">+</span>
+          Add New Task
+        </button>
+      </section>
+
+      <!-- Task statistics -->
+      <section class="stats-grid" aria-label="Task statistics">
+
+        <article class="stat-card">
+          <p>Total Tasks</p>
+          <h2 id="total-tasks">0</h2>
+          <span>All your tasks</span>
+        </article>
+
+        <article class="stat-card">
+          <p>Completed</p>
+          <h2 id="completed-tasks">0</h2>
+          <span>Tasks finished</span>
+        </article>
+
+        <article class="stat-card">
+          <p>Pending</p>
+          <h2 id="pending-tasks">0</h2>
+          <span>Tasks remaining</span>
+        </article>
+
+        <article class="stat-card">
+          <p>Overdue</p>
+          <h2 id="overdue-tasks">0</h2>
+          <span>Past due date</span>
+        </article>
+
+      </section>
+
+      <!-- Progress section -->
+      <section class="progress-section">
+        <div class="section-heading">
+          <div>
+            <h2>Daily Progress</h2>
+            <p>Keep moving towards your goals.</p>
+          </div>
+
+          <span id="progress-percentage">0%</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          id="progress-bar"
+          aria-label="Task completion progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Task form -->
+      <section class="task-form-section hidden" id="task-form-section">
+        <div class="section-heading">
+          <div>
+            <h2 id="form-heading">Create a Task</h2>
+            <p>Add the details of your task below.</p>
+          </div>
+
+          <button
+            type="button"
+            id="close-task-form-btn"
+            class="icon-btn"
+            aria-label="Close task form"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="task-form">
+
+          <div class="form-group">
+            <label for="title-input">Task title *</label>
+            <input
+              type="text"
+              id="title-input"
+              name="title"
+              placeholder="What do you need to do?"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="date-input">Due date</label>
+              <input type="date" id="date-input" name="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="priority-input">Priority</label>
+              <select id="priority-input" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="category-input">Category</label>
+            <select id="category-input" name="category">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+              <option value="shopping">Shopping</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description-input">Description</label>
+            <textarea
+              id="description-input"
+              name="description"
+              rows="4"
+              maxlength="500"
+              placeholder="Add some details about this task..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-task-btn" class="secondary-btn">
+              Cancel
+            </button>
+
+            <button type="submit" id="add-or-update-task-btn" class="primary-btn">
+              Add Task
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Task management -->
+      <section class="tasks-section">
+
+        <div class="section-heading">
+          <div>
+            <h2>Your Task List</h2>
+            <p id="task-list-summary">Manage your tasks below.</p>
+          </div>
+        </div>
+
+        <!-- Search and sorting -->
+        <div class="toolbar">
+
+          <div class="search-wrapper">
+            <label for="search-input" class="visually-hidden">
+              Search tasks
+            </label>
+
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search your tasks..."
+            />
+          </div>
+
+          <div class="sort-wrapper">
+            <label for="sort-select" class="visually-hidden">
+              Sort tasks
+            </label>
+
+            <select id="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="due-date">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="alphabetical">Alphabetical</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Task filters -->
+        <div class="filter-bar" aria-label="Filter tasks">
+
+          <button type="button" class="filter-btn active" data-filter="all">
+            All
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="pending">
+            Pending
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="completed">
+            Completed
+          </button>
+
+          <button type="button" class="filter-btn" data-filter="overdue">
+            Overdue
+          </button>
+
+        </div>
+
+        <!-- Tasks will be rendered here by JavaScript -->
+        <div id="tasks-container" aria-live="polite"></div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">📝</div>
+          <h3>No tasks yet</h3>
+          <p>Add your first task and start organising your day.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Taskora — Stay organised. Stay productive.</p>
+      <p>Your tasks are saved locally in this browser.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
